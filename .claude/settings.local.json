@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/flavitobogado/Downloads/**)",
+      "Bash(python3 -)",
+      "Bash(pip3 install *)",
+      "Read(//Users/flavitobogado/.nvm/versions/**)",
+      "Read(//Users/flavitobogado/**)",
+      "Read(//Applications/**)"
+    ]
+  }
+}

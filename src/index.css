@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+ body {
+  @apply font-sans;
+  background: linear-gradient(to bottom, #dff3ff 0%, #ffffff 45%, #ffffff 100%);
+  color: #0b376d;
+  font-feature-settings: 'ss01', 'ss02';
+  overflow-x: hidden;
+}
+
+::selection {
+    background: #1f2a3d;
+    color: #f5f8fb;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[10px] sm:text-[11px] uppercase tracking-wide2 text-stone;
+  }
+
+  .display {
+    @apply font-display font-light leading-[0.95];
+  }
+
+  .rule {
+    @apply h-px w-full bg-ink/15;
+  }
+
+  .pad {
+    @apply px-6 sm:px-10 lg:px-16;
+  }
+
+  /* Editorial pull-quote — italic serif, big leading */
+  .callout {
+    @apply font-display italic font-light text-2xl sm:text-3xl leading-[1.25];
+  }
+
+  /* Chapter mark — "01 · La invitación" style */
+  .chapter-mark {
+    @apply eyebrow flex items-center gap-3;
+  }
+  .chapter-mark::before {
+    content: '';
+    @apply h-px w-8 bg-current opacity-30;
+  }
+}
+
+/* Film grain overlay — kept very subtle so the airy palette breathes */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 220px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(-50%,0,0); }
+}
+.marquee-track { animation: marquee 32s linear infinite; }
+
+/* Hero subtle zoom — transform-origin pinned to center so it never drifts */
+@keyframes slowzoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12); }
+}
+.slowzoom {
+  animation: slowzoom 18s ease-out forwards;
+  transform-origin: center center;
+}
+
+/* Hide scrollbar on horizontal rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
